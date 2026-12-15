@@ -824,6 +824,200 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
     </p>
 
   </div>
+  
+<div class="lab-intro">
+  <span class="lab-label">EVALUATION & DOCUMENTATION</span>
+  <h3>Understanding how intelligent systems perform</h3>
+  <p class="lab-description">
+    This section explains the algorithms, evaluation methods, practical
+    limitations, and AI concepts demonstrated in the interactive laboratory.
+  </p>
+</div>
+
+<div class="lab-grid">
+
+  <div class="lab-panel">
+    <span class="lab-label">01 — ALGORITHM COMPARISON</span>
+    <h3>BFS vs DFS vs A*</h3>
+    <p class="lab-description">
+      These algorithms explore possible paths to reach a goal.
+    </p>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h4>Breadth-First Search</h4>
+        <p>Explores nodes level by level.</p>
+        <p><strong>Completeness:</strong> Yes, for finite branching.</p>
+        <p><strong>Optimality:</strong> Yes, for equal step costs.</p>
+        <p><strong>Time:</strong> O(b<sup>d</sup>)</p>
+        <p><strong>Space:</strong> O(b<sup>d</sup>)</p>
+      </div>
+
+      <div class="concept-card">
+        <h4>Depth-First Search</h4>
+        <p>Explores one branch deeply before backtracking.</p>
+        <p><strong>Completeness:</strong> Not in infinite-depth spaces.</p>
+        <p><strong>Optimality:</strong> No.</p>
+        <p><strong>Time:</strong> O(b<sup>m</sup>)</p>
+        <p><strong>Space:</strong> O(bm)</p>
+      </div>
+
+      <div class="concept-card">
+        <h4>A* Search</h4>
+        <p>Uses path cost and a heuristic to guide exploration.</p>
+        <p><strong>Completeness:</strong> Under suitable conditions.</p>
+        <p><strong>Optimality:</strong> With an admissible heuristic.</p>
+        <p><strong>Time:</strong> Exponential in the worst case.</p>
+        <p><strong>Space:</strong> Exponential in the worst case.</p>
+      </div>
+    </div>
+
+    <p class="lab-description">
+      b = branching factor, d = depth of the shallowest solution,
+      and m = maximum search depth. These are theoretical tree-search
+      complexity measures, not timings of this small maze.
+    </p>
+  </div>
+
+  <div class="lab-panel">
+    <span class="lab-label">02 — PERFORMANCE EVALUATION</span>
+    <h3>How do we evaluate an AI search algorithm?</h3>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h4>Nodes Explored</h4>
+        <p>Measures how many states an algorithm visits while searching.</p>
+      </div>
+
+      <div class="concept-card">
+        <h4>Path Length</h4>
+        <p>Measures the number of steps required to reach the goal.</p>
+      </div>
+
+      <div class="concept-card">
+        <h4>Completeness</h4>
+        <p>Checks whether an algorithm can find a solution when one exists.</p>
+      </div>
+
+      <div class="concept-card">
+        <h4>Optimality</h4>
+        <p>Checks whether the algorithm finds the best solution.</p>
+      </div>
+    </div>
+
+    <p class="lab-description">
+      Use the visualizer to compare explored nodes and path lengths.
+      Actual execution time is not benchmarked by this demonstration.
+    </p>
+  </div>
+
+  <div class="lab-panel">
+    <span class="lab-label">03 — PEAS FRAMEWORK</span>
+    <h3>Example: Intelligent Delivery Robot</h3>
+    <p class="lab-description">
+      PEAS describes an intelligent agent's task environment.
+    </p>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h4>Performance</h4>
+        <p>Safe delivery, minimum time, low energy consumption.</p>
+      </div>
+
+      <div class="concept-card">
+        <h4>Environment</h4>
+        <p>Roads, buildings, pedestrians, obstacles, and destinations.</p>
+      </div>
+
+      <div class="concept-card">
+        <h4>Actuators</h4>
+        <p>Wheels, steering, brakes, and delivery mechanism.</p>
+      </div>
+
+      <div class="concept-card">
+        <h4>Sensors</h4>
+        <p>Cameras, GPS, proximity sensors, and LiDAR.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab-panel">
+    <span class="lab-label">04 — IMPLEMENTATION & LIMITATIONS</span>
+    <h3>What does this laboratory demonstrate?</h3>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h4>Search & Optimization</h4>
+        <p>BFS, DFS, and A* demonstrate different ways to search for a goal.</p>
+      </div>
+
+      <div class="concept-card">
+        <h4>Knowledge & Reasoning</h4>
+        <p>IF-THEN rules demonstrate basic rule-based inference.</p>
+      </div>
+
+      <div class="concept-card">
+        <h4>Probability</h4>
+        <p>Bayes' theorem demonstrates how evidence updates probability.</p>
+      </div>
+
+      <div class="concept-card">
+        <h4>Game Intelligence</h4>
+        <p>Minimax demonstrates decision-making in a competitive game.</p>
+      </div>
+    </div>
+
+    <p class="lab-description">
+      Limitations: These are simplified educational simulations.
+      The rule system uses predefined rules, the maze is small and fixed,
+      and the game agent does not learn from previous games. They are
+      demonstrations of AI concepts, not production-ready AI systems.
+    </p>
+  </div>
+
+  <div class="lab-panel">
+    <span class="lab-label">05 — DOCUMENTATION & VIVA</span>
+    <h3>Important viva questions</h3>
+
+    <div class="concept-grid">
+      <div class="concept-card">
+        <h4>What is Artificial Intelligence?</h4>
+        <p>AI is the field of creating systems that perform tasks requiring
+        capabilities such as reasoning, learning, and decision-making.</p>
+      </div>
+
+      <div class="concept-card">
+        <h4>What is a heuristic?</h4>
+        <p>A heuristic estimates how close a current state is to the goal.</p>
+      </div>
+
+      <div class="concept-card">
+        <h4>What is knowledge representation?</h4>
+        <p>It is the way information is structured so an intelligent system
+        can use it for reasoning.</p>
+      </div>
+
+      <div class="concept-card">
+        <h4>What is Bayesian reasoning?</h4>
+        <p>It updates the probability of a hypothesis using new evidence.</p>
+      </div>
+
+      <div class="concept-card">
+        <h4>What is Minimax?</h4>
+        <p>A decision-making algorithm that selects moves while considering
+        the opponent's best possible response.</p>
+      </div>
+
+      <div class="concept-card">
+        <h4>What is an intelligent agent?</h4>
+        <p>A system that perceives its environment and takes actions to
+        achieve its objectives.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
 </section>
 
 <section id="approach">
