@@ -224,21 +224,29 @@ const statusText = document.getElementById("status");
 const results = document.getElementById("results");
 
 let model = null;
+let detectionModel = null;
 let selectedFile = null;
 let currentImageUrl = null;
 
+
 async function loadModel() {
   try {
-    statusText.textContent = "Loading MobileNet AI model...";
+    statusText.textContent = "Loading AI vision models...";
+
     model = await mobilenet.load();
-    statusText.textContent = "AI model ready. Upload an image to begin.";
+    detectionModel = await cocoSsd.load();
+
+    statusText.textContent =
+      "AI models ready. Upload an image to begin.";
+
     analyzeBtn.disabled = !selectedFile;
   } catch (error) {
     statusText.textContent =
-      "Could not load the AI model. Check your internet connection and refresh.";
+      "Could not load AI models. Check your internet connection and refresh.";
     console.error(error);
   }
 }
+
 
 imageInput.addEventListener("change", () => {
   const file = imageInput.files[0];
@@ -275,56 +283,81 @@ imageInput.addEventListener("change", () => {
     : "Waiting for AI model to load...";
 });
 
+
 analyzeBtn.addEventListener("click", async () => {
-  if (!model || !selectedFile) return;
+  if (!model || !detectionModel || !selectedFile) return;
 
   analyzeBtn.disabled = true;
   analyzeBtn.textContent = "Analysing...";
-  statusText.textContent = "AI is examining your image...";
+  statusText.textContent = "AI is detecting objects...";
 
   try {
+    const detections = await detectionModel.detect(preview, 20, 0.35);
     const predictions = await model.classify(preview, 3);
 
-    if (!predictions.length) {
-      results.textContent = "No predictions were returned.";
-      return;
-    }
+    const objectResults = detections.length
+      ? detections.map((item, index) => {
+          const confidence = (item.score * 100).toFixed(1);
+
+          return `
+            <div class="result">
+              <div class="result-row">
+                <strong>${index + 1}. ${item.class}</strong>
+                <strong>${confidence}%</strong>
+              </div>
+              <div class="bar">
+                <div style="width:${confidence}%"></div>
+              </div>
+              <p class="status">
+                Position: ${item.bbox.map(n => Math.round(n)).join(", ")}
+              </p>
+            </div>
+          `;
+        }).join("")
+      : "<p>No recognizable objects detected.</p>";
+
+    const classificationResults = predictions.map((item, index) => `
+      <div class="result-row">
+        <span>${index + 1}. ${item.className}</span>
+        <strong>${(item.probability * 100).toFixed(1)}%</strong>
+      </div>
+    `).join("");
 
     results.innerHTML = `
       <div style="color:#a78bfa;font-size:12px;letter-spacing:2px">
-        TOP AI PREDICTIONS
+        AI VISUAL ANALYSIS
       </div>
-      <h3 style="margin:12px 0 20px">Recognition complete</h3>
-      ${predictions.map((item,index) => {
-        const confidence = (item.probability * 100).toFixed(2);
-        return `
-          <div class="result">
-            <div class="result-row">
-              <strong>${index + 1}. ${item.className}</strong>
-              <strong>${confidence}%</strong>
-            </div>
-            <div class="bar">
-              <div style="width:${confidence}%"></div>
-            </div>
-          </div>
-        `;
-      }).join("")}
+
+      <h3 style="margin:12px 0 20px">
+        Detected Objects (${detections.length})
+      </h3>
+
+      ${objectResults}
+
+      <h3 style="margin:25px 0 15px">
+        Image Classification
+      </h3>
+
+      ${classificationResults}
+
       <p class="status">
-        Predictions are model estimates, not guaranteed identifications.
+        AI predictions may not always be accurate.
+        This system does not identify a person's real-world identity.
       </p>
     `;
 
     statusText.textContent = "Analysis completed successfully.";
+
   } catch (error) {
     console.error(error);
-    statusText.textContent =
-      "Analysis failed. Please try another image.";
+    statusText.textContent = "Analysis failed. Please try another image.";
     results.textContent = "Unable to analyse this image.";
   } finally {
-    analyzeBtn.disabled = !model || !selectedFile;
+    analyzeBtn.disabled = !model || !detectionModel || !selectedFile;
     analyzeBtn.textContent = "Analyse Image with AI";
   }
 });
+
 
 loadModel();
 </script>
