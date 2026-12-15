@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Image Recognition Studio</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+
+<style>
+:root {
+  --bg:#080b14;
+  --panel:#111827;
+  --border:rgba(255,255,255,.1);
+  --text:#f4f6ff;
+  --muted:#9ca8bd;
+  --purple:#a78bfa;
+  --blue:#60a5fa;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:radial-gradient(circle at 50% 0%,#1c2450 0%,var(--bg) 48%);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+header {
+  padding:22px 7%;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo {font-size:18px;font-weight:bold}
+.logo span {color:var(--purple)}
+header a {color:var(--muted);text-decoration:none}
+main {
+  width:min(1050px,90%);
+  margin:65px auto;
+}
+.hero {text-align:center;margin-bottom:38px}
+.eyebrow {
+  color:var(--purple);
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:bold;
+}
+h1 {
+  font-size:clamp(32px,6vw,55px);
+  margin:18px 0 12px;
+}
+h1 span {
+  background:linear-gradient(90deg,var(--purple),var(--blue));
+  background-clip:text;
+  color:transparent;
+}
+.hero p {color:var(--muted);line-height:1.7}
+.workspace {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:22px;
+}
+.panel {
+  background:rgba(17,24,39,.88);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:25px;
+}
+.panel h2 {font-size:18px;margin-top:0}
+.upload {
+  border:1.5px dashed rgba(167,139,250,.5);
+  border-radius:15px;
+  padding:30px 15px;
+  text-align:center;
+  cursor:pointer;
+  background:rgba(167,139,250,.04);
+  transition:.2s;
+}
+.upload:hover {background:rgba(167,139,250,.1)}
+.upload strong {display:block;margin:12px 0}
+.upload p {color:var(--muted);font-size:13px}
+.upload input {display:none}
+.preview {
+  width:100%;
+  max-height:310px;
+  object-fit:contain;
+  border-radius:12px;
+  margin-top:18px;
+  display:none;
+}
+button {
+  border:0;
+  border-radius:10px;
+  padding:14px 20px;
+  background:linear-gradient(100deg,#8b5cf6,#3b82f6);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  width:100%;
+  margin-top:18px;
+}
+button:disabled {opacity:.45;cursor:not-allowed}
+.status {
+  color:var(--muted);
+  font-size:13px;
+  margin-top:15px;
+  line-height:1.5;
+}
+.result {
+  margin-top:16px;
+  padding:15px;
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.result-row {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:9px;
+  font-size:14px;
+}
+.bar {
+  height:7px;
+  background:#283248;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:17px;
+}
+.bar div {
+  height:100%;
+  background:linear-gradient(90deg,var(--purple),var(--blue));
+  border-radius:10px;
+}
+.placeholder {
+  color:var(--muted);
+  text-align:center;
+  padding:55px 10px;
+  line-height:1.7;
+}
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:30px 15px;
+}
+@media(max-width:700px) {
+  .workspace {grid-template-columns:1fr}
+  main {margin:40px auto}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Farah<span>.AI</span></div>
+  <a href="index.html">← Back to Portfolio</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">COMPUTER VISION / AI LAB</div>
+    <h1>AI Image <span>Recognition Studio</span></h1>
+    <p>
+      Upload an image and let artificial intelligence
+      identify the objects inside it.
+      Explore computer vision through real-time predictions.
+    </p>
+  </section>
+
+  <section class="workspace">
+
+    <div class="panel">
+      <h2>01 / Upload Image</h2>
+
+      <label class="upload" for="imageInput">
+        <div style="font-size:35px">↑</div>
+        <strong>Choose an image</strong>
+        <p>Click to browse your device</p>
+        <p>JPG, PNG or WEBP</p>
+        <input type="file" id="imageInput"
+          accept="image/jpeg,image/png,image/webp">
+      </label>
+
+      <img id="preview" class="preview" alt="Selected image preview">
+
+      <button id="analyzeBtn" disabled>
+        Analyse Image with AI
+      </button>
+
+      <div id="status" class="status">
+        Loading the AI model...
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>02 / Recognition Results</h2>
+
+      <div id="results" class="placeholder">
+        <div style="font-size:38px">✦</div>
+        Your AI predictions will appear here.
+        <br>
+        Upload an image to begin.
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  Powered by TensorFlow.js and MobileNet.
+  Educational AI demonstration by Farah Rubab.
+</footer>
+
+<script>
+const imageInput = document.getElementById("imageInput");
+const preview = document.getElementById("preview");
+const analyzeBtn = document.getElementById("analyzeBtn");
+const statusText = document.getElementById("status");
+const results = document.getElementById("results");
+
+let model = null;
+let selectedFile = null;
+let currentImageUrl = null;
+
+async function loadModel() {
+  try {
+    statusText.textContent = "Loading MobileNet AI model...";
+    model = await mobilenet.load();
+    statusText.textContent = "AI model ready. Upload an image to begin.";
+    analyzeBtn.disabled = !selectedFile;
+  } catch (error) {
+    statusText.textContent =
+      "Could not load the AI model. Check your internet connection and refresh.";
+    console.error(error);
+  }
+}
+
+imageInput.addEventListener("change", () => {
+  const file = imageInput.files[0];
+  if (!file) return;
+
+  if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+    statusText.textContent = "Please select a JPG, PNG or WEBP image.";
+    imageInput.value = "";
+    return;
+  }
+
+  if (file.size > 8 * 1024 * 1024) {
+    statusText.textContent = "Please choose an image smaller than 8 MB.";
+    imageInput.value = "";
+    return;
+  }
+
+  selectedFile = file;
+
+  if (currentImageUrl) {
+    URL.revokeObjectURL(currentImageUrl);
+  }
+
+  currentImageUrl = URL.createObjectURL(file);
+  preview.src = currentImageUrl;
+  preview.style.display = "block";
+
+  results.innerHTML =
+    '<div class="placeholder">Image selected. Click Analyse Image with AI to see predictions.</div>';
+
+  analyzeBtn.disabled = !model;
+  statusText.textContent = model
+    ? "Image ready for analysis."
+    : "Waiting for AI model to load...";
+});
+
+analyzeBtn.addEventListener("click", async () => {
+  if (!model || !selectedFile) return;
+
+  analyzeBtn.disabled = true;
+  analyzeBtn.textContent = "Analysing...";
+  statusText.textContent = "AI is examining your image...";
+
+  try {
+    const predictions = await model.classify(preview, 3);
+
+    if (!predictions.length) {
+      results.textContent = "No predictions were returned.";
+      return;
+    }
+
+    results.innerHTML = `
+      <div style="color:#a78bfa;font-size:12px;letter-spacing:2px">
+        TOP AI PREDICTIONS
+      </div>
+      <h3 style="margin:12px 0 20px">Recognition complete</h3>
+      ${predictions.map((item,index) => {
+        const confidence = (item.probability * 100).toFixed(2);
+        return `
+          <div class="result">
+            <div class="result-row">
+              <strong>${index + 1}. ${item.className}</strong>
+              <strong>${confidence}%</strong>
+            </div>
+            <div class="bar">
+              <div style="width:${confidence}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("")}
+      <p class="status">
+        Predictions are model estimates, not guaranteed identifications.
+      </p>
+    `;
+
+    statusText.textContent = "Analysis completed successfully.";
+  } catch (error) {
+    console.error(error);
+    statusText.textContent =
+      "Analysis failed. Please try another image.";
+    results.textContent = "Unable to analyse this image.";
+  } finally {
+    analyzeBtn.disabled = !model || !selectedFile;
+    analyzeBtn.textContent = "Analyse Image with AI";
+  }
+});
+
+loadModel();
+</script>
+
+</body>
+</html>
