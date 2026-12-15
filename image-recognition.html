@@ -284,6 +284,64 @@ imageInput.addEventListener("change", () => {
 });
 
 
+function drawDetectionBoxes(detections) {
+  let canvas = document.getElementById("detectionOverlay");
+
+  if (!canvas) {
+    canvas = document.createElement("canvas");
+    canvas.id = "detectionOverlay";
+
+    preview.parentElement.style.position = "relative";
+    preview.parentElement.appendChild(canvas);
+  }
+
+  const width = preview.clientWidth;
+  const height = preview.clientHeight;
+
+  canvas.width = width;
+  canvas.height = height;
+
+  Object.assign(canvas.style, {
+    position: "absolute",
+    left: preview.offsetLeft + "px",
+    top: preview.offsetTop + "px",
+    width: width + "px",
+    height: height + "px",
+    pointerEvents: "none",
+    zIndex: "5"
+  });
+
+  const ctx = canvas.getContext("2d");
+
+  const scaleX = width / preview.naturalWidth;
+  const scaleY = height / preview.naturalHeight;
+
+  detections.forEach(item => {
+    const [x, y, boxWidth, boxHeight] = item.bbox;
+
+    const left = x * scaleX;
+    const top = y * scaleY;
+    const w = boxWidth * scaleX;
+    const h = boxHeight * scaleY;
+
+    const label = `${item.class} ${(item.score * 100).toFixed(0)}%`;
+
+    ctx.strokeStyle = "#a78bfa";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(left, top, w, h);
+
+    ctx.font = "bold 13px Arial";
+
+    const labelWidth = ctx.measureText(label).width + 12;
+
+    ctx.fillStyle = "#a78bfa";
+    ctx.fillRect(left, Math.max(0, top - 25), labelWidth, 25);
+
+    ctx.fillStyle = "#080b14";
+    ctx.fillText(label, left + 6, Math.max(17, top - 8));
+  });
+}
+
 analyzeBtn.addEventListener("click", async () => {
   if (!model || !detectionModel || !selectedFile) return;
 
@@ -293,6 +351,7 @@ analyzeBtn.addEventListener("click", async () => {
 
   try {
     const detections = await detectionModel.detect(preview, 20, 0.35);
+    drawDetectionBoxes(detections);
     const predictions = await model.classify(preview, 3);
 
     const objectResults = detections.length
