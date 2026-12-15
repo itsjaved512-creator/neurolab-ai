@@ -388,9 +388,61 @@ function getDominantColors(image, count = 5) {
     });
 }
 
+function generateVisualSummary(detections) {
+  if (!detections.length) {
+    return "No recognizable objects were detected in this image.";
+  }
+
+  const animals = [
+    "bird", "cat", "dog", "horse", "sheep",
+    "cow", "elephant", "bear", "zebra", "giraffe"
+  ];
+
+  const vehicles = [
+    "bicycle", "car", "motorcycle", "airplane",
+    "bus", "train", "truck", "boat"
+  ];
+
+  const counts = {};
+
+  detections.forEach(item => {
+    counts[item.class] = (counts[item.class] || 0) + 1;
+  });
+
+  const people = counts.person || 0;
+
+  const animalCount = animals.reduce(
+    (total, name) => total + (counts[name] || 0), 0
+  );
+
+  const vehicleCount = vehicles.reduce(
+    (total, name) => total + (counts[name] || 0), 0
+  );
+
+  const objectNames = Object.entries(counts)
+    .map(([name, count]) => `${count} ${name}${count > 1 ? "s" : ""}`);
+
+  let categories = [];
+
+  if (people) categories.push(`${people} ${people === 1 ? "person" : "people"}`);
+  if (animalCount) categories.push(`${animalCount} animal${animalCount > 1 ? "s" : ""}`);
+  if (vehicleCount) categories.push(`${vehicleCount} vehicle${vehicleCount > 1 ? "s" : ""}`);
+
+  const summary = categories.length
+    ? `The image contains ${categories.join(", ")}.`
+    : "The image contains several recognizable objects.";
+
+  return `
+    <p>${summary}</p>
+    <p><strong>Detected items:</strong> ${objectNames.join(", ")}.</p>
+    <p><strong>Total detections:</strong> ${detections.length}</p>
+  `;
+}
+
     drawDetectionBoxes(detections);
     const predictions = await model.classify(preview, 3);
     const dominantColors = getDominantColors(preview, 5);
+    const visualSummary = generateVisualSummary(detections);
     const objectResults = detections.length
       ? detections.map((item, index) => {
           const confidence = (item.score * 100).toFixed(1);
@@ -457,6 +509,14 @@ function getDominantColors(image, count = 5) {
       <p class="status">${color.percentage}%</p>
     </div>
   `).join("")}
+</div>
+
+<h3 style="margin:25px 0 15px">
+  Scene Understanding
+</h3>
+
+<div class="result">
+  ${visualSummary}
 </div>
 
       <p class="status">
