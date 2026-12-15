@@ -351,9 +351,46 @@ analyzeBtn.addEventListener("click", async () => {
 
   try {
     const detections = await detectionModel.detect(preview, 20, 0.35);
+    
+function getDominantColors(image, count = 5) {
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = 100;
+  canvas.height = 100;
+
+  ctx.drawImage(image, 0, 0, 100, 100);
+
+  const pixels = ctx.getImageData(0, 0, 100, 100).data;
+  const colorCounts = {};
+
+  for (let i = 0; i < pixels.length; i += 16) {
+    const r = Math.round(pixels[i] / 32) * 32;
+    const g = Math.round(pixels[i + 1] / 32) * 32;
+    const b = Math.round(pixels[i + 2] / 32) * 32;
+
+    const key = `${r},${g},${b}`;
+    colorCounts[key] = (colorCounts[key] || 0) + 1;
+  }
+
+  return Object.entries(colorCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, count)
+    .map(([key, value]) => {
+      const [r, g, b] = key.split(",").map(Number);
+
+      return {
+        hex: "#" + [r, g, b]
+          .map(v => Math.min(255, v).toString(16).padStart(2, "0"))
+          .join(""),
+        percentage: ((value / 625) * 100).toFixed(1)
+      };
+    });
+}
+
     drawDetectionBoxes(detections);
     const predictions = await model.classify(preview, 3);
-
+    const dominantColors = getDominantColors(preview, 5);
     const objectResults = detections.length
       ? detections.map((item, index) => {
           const confidence = (item.score * 100).toFixed(1);
@@ -398,6 +435,29 @@ analyzeBtn.addEventListener("click", async () => {
       </h3>
 
       ${classificationResults}
+      
+<h3 style="margin:25px 0 15px">
+  Dominant Colours
+</h3>
+
+<div style="
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(100px,1fr));
+  gap:12px;
+">
+  ${dominantColors.map(color => `
+    <div class="result">
+      <div style="
+        height:55px;
+        background:${color.hex};
+        border-radius:8px;
+        margin-bottom:10px;
+      "></div>
+      <strong>${color.hex.toUpperCase()}</strong>
+      <p class="status">${color.percentage}%</p>
+    </div>
+  `).join("")}
+</div>
 
       <p class="status">
         AI predictions may not always be accurate.
