@@ -2210,6 +2210,96 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
   }
 }
 
+.site-footer {
+  margin-top: 80px;
+  padding: 55px 0 22px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 50px;
+  padding-bottom: 45px;
+}
+
+.footer-logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.footer-logo span {
+  color: var(--accent);
+}
+
+.footer-brand p,
+.footer-note p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 280px;
+  margin-top: 15px;
+}
+
+.footer-heading {
+  display: block;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 18px;
+}
+
+.footer-navigation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.footer-navigation a,
+.footer-bottom a {
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color .25s ease;
+}
+
+.footer-navigation a:hover,
+.footer-bottom a:hover {
+  color: var(--accent);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 </style>
 </head>
 
@@ -3188,12 +3278,49 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
 
 </main>
 
-<footer>
-  <div class="container footer-inner">
-    <span>© 2026 Farah Rubab. All rights reserved.</span>
-    <span>Designed with curiosity and purpose.</span>
+
+<footer class="site-footer">
+  <div class="container">
+
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <a href="#home" class="footer-logo">
+          FARAH<span>.</span>
+        </a>
+        <p>
+          Exploring intelligent technology through
+          creativity, problem-solving and innovation.
+        </p>
+      </div>
+
+      <div class="footer-navigation">
+        <span class="footer-heading">EXPLORE</span>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#projects">Projects</a>
+        <a href="#digital-lab">Digital Lab</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-note">
+        <span class="footer-heading">MY APPROACH</span>
+        <p>Curiosity drives discovery.</p>
+        <p>Intelligence inspires innovation.</p>
+        <p>Purpose creates impact.</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Farah Rubab. All rights reserved.</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+
   </div>
 </footer>
+
 
 <script>
 const themeBtn = document.getElementById('themeBtn');
