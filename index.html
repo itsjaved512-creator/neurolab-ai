@@ -2313,7 +2313,7 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
       <a href="#about">About</a>
       <a href="#expertise">Expertise</a>
       <a href="#projects">Projects</a>
-      <a href="#digital-lab">Digital Lab</a>
+      <a href="#digital-lab">AI Experiments</a>
       <a href="#approach">Approach</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -3300,7 +3300,7 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
         <a href="#about">About</a>
         <a href="#expertise">Expertise</a>
         <a href="#projects">Projects</a>
-        <a href="#digital-lab">Digital Lab</a>
+        <a href="#digital-lab">AI Experiments</a>
         <a href="#contact">Contact</a>
       </div>
 
@@ -3347,7 +3347,7 @@ const observer = new IntersectionObserver(entries => {
       observer.unobserve(entry.target);
     }
   });
-},{threshold:0.12});
+},{threshold:0.01});
 
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
