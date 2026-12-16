@@ -598,6 +598,495 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
   .lab-panel.wide { grid-column: auto; }
 }
 
+/* =====================================
+   FARAH RUBAB — EDITORIAL HERO DESIGN
+===================================== */
+
+.farah-hero {
+  position: relative;
+  min-height: 850px;
+  padding: 25px 0 35px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  isolation: isolate;
+}
+
+.fh-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .12;
+  background-image:
+    radial-gradient(var(--cyan) .7px, transparent .7px);
+  background-size: 23px 23px;
+  mask-image: linear-gradient(90deg, transparent, black, transparent);
+}
+
+.fh-container {
+  position: relative;
+  z-index: 1;
+}
+
+.fh-topline,
+.fh-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.fh-topline span:first-child {
+  color: var(--text);
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.fh-main {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 25px;
+  min-height: 680px;
+  padding: 45px 0;
+}
+
+.fh-content {
+  position: relative;
+  z-index: 2;
+  animation: fhEnter 1s ease both;
+}
+
+.fh-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.fh-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  animation: fhBlink 2s infinite;
+}
+
+.fh-eyebrow {
+  margin: 35px 0 15px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.fh-content h1 {
+  margin: 0;
+  font-size: clamp(65px, 8.5vw, 112px);
+  line-height: .91;
+  letter-spacing: -7px;
+  font-weight: 800;
+}
+
+.fh-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--text);
+}
+
+.fh-highlight {
+  color: var(--accent);
+}
+
+.fh-description {
+  display: flex;
+  gap: 17px;
+  max-width: 470px;
+  margin-top: 35px;
+}
+
+.fh-side-line {
+  flex: 0 0 3px;
+  border-radius: 5px;
+  background: var(--cyan);
+}
+
+.fh-description h2 {
+  margin: 0 0 9px;
+  font-size: 19px;
+  color: var(--text);
+}
+
+.fh-description p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.fh-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 25px;
+  margin-top: 32px;
+}
+
+.fh-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  padding: 16px 20px;
+  background: var(--accent);
+  color: #211923;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: .3s ease;
+}
+
+.fh-primary:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.12);
+}
+
+.fh-primary span {
+  font-size: 17px;
+}
+
+.fh-secondary {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.fh-secondary span {
+  color: var(--cyan);
+  margin-left: 8px;
+}
+
+.fh-bottom-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 65px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+/* NEURAL ARTWORK */
+
+.fh-visual {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fhEnter 1.2s ease both;
+}
+
+.fh-visual-label,
+.fh-visual-caption {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.fh-artwork {
+  position: relative;
+  width: min(100%, 480px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin: 20px 0;
+}
+
+.fh-halo {
+  position: absolute;
+  width: 65%;
+  height: 65%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(233,130,112,.19),
+    rgba(181,138,203,.12) 45%,
+    transparent 72%
+  );
+  filter: blur(15px);
+  animation: fhHalo 5s ease-in-out infinite alternate;
+}
+
+.fh-core {
+  position: absolute;
+  width: 35%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    var(--cyan),
+    var(--accent) 45%,
+    var(--blue) 75%,
+    transparent
+  );
+  opacity: .8;
+  filter: blur(1px);
+  box-shadow: 0 0 65px rgba(233,130,112,.3);
+  animation: fhCore 5s ease-in-out infinite alternate;
+}
+
+.fh-core-inner {
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  background: var(--bg);
+  opacity: .85;
+}
+
+.fh-ring {
+  position: absolute;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.fh-ring-one {
+  width: 85%;
+  height: 85%;
+  border-color: var(--cyan);
+  opacity: .45;
+  transform: rotateX(65deg) rotate(-20deg);
+  animation: fhRingOne 15s linear infinite;
+}
+
+.fh-ring-two {
+  width: 95%;
+  height: 48%;
+  border-color: var(--accent);
+  opacity: .65;
+  transform: rotate(-35deg);
+  animation: fhRingTwo 18s linear infinite;
+}
+
+.fh-ring-three {
+  width: 68%;
+  height: 95%;
+  border-color: var(--blue);
+  opacity: .45;
+  transform: rotate(35deg);
+  animation: fhRingThree 20s linear infinite;
+}
+
+.fh-network {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: fhNetworkFloat 7s ease-in-out infinite alternate;
+}
+
+.fh-connections path {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 1.5;
+  opacity: .65;
+  stroke-dasharray: 5 8;
+  animation: fhSignal 9s linear infinite;
+}
+
+.fh-nodes circle {
+  fill: var(--accent);
+  stroke: var(--cyan);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 7px var(--accent));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fhNodePulse 2.5s ease-in-out infinite alternate;
+}
+
+.fh-nodes circle:nth-child(even) {
+  animation-delay: .8s;
+  fill: var(--cyan);
+}
+
+.fh-orbit-dot {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 18px var(--cyan);
+}
+
+.fh-dot-one {
+  top: 15%;
+  left: 22%;
+  animation: fhDotFloat 4s infinite alternate;
+}
+
+.fh-dot-two {
+  right: 12%;
+  top: 43%;
+  background: var(--accent);
+  box-shadow: 0 0 18px var(--accent);
+  animation: fhDotFloat 5s infinite alternate-reverse;
+}
+
+.fh-dot-three {
+  bottom: 14%;
+  left: 35%;
+  width: 7px;
+  height: 7px;
+  animation: fhDotFloat 3s infinite alternate;
+}
+
+.fh-visual-caption {
+  border-top: 1px solid var(--border);
+  padding-top: 15px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fhEnter {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fhBlink {
+  50% { opacity: .35; }
+}
+
+@keyframes fhHalo {
+  to { transform: scale(1.3); opacity: .65; }
+}
+
+@keyframes fhCore {
+  to { transform: scale(1.12); }
+}
+
+@keyframes fhRingOne {
+  to { transform: rotateX(65deg) rotate(340deg); }
+}
+
+@keyframes fhRingTwo {
+  to { transform: rotate(325deg); }
+}
+
+@keyframes fhRingThree {
+  to { transform: rotate(-325deg); }
+}
+
+@keyframes fhNetworkFloat {
+  to { transform: translateY(-9px) rotate(3deg); }
+}
+
+@keyframes fhSignal {
+  to { stroke-dashoffset: -100; }
+}
+
+@keyframes fhNodePulse {
+  to { transform: scale(1.6); opacity: .55; }
+}
+
+@keyframes fhDotFloat {
+  to { transform: translate(12px, -16px); }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 850px) {
+  .fh-main {
+    grid-template-columns: 1fr;
+    padding-top: 60px;
+    gap: 35px;
+  }
+
+  .fh-content h1 {
+    font-size: clamp(65px, 14vw, 100px);
+  }
+
+  .fh-visual {
+    max-width: 500px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .fh-bottom-note {
+    margin-top: 40px;
+  }
+}
+
+@media(max-width: 520px) {
+  .farah-hero {
+    min-height: auto;
+  }
+
+  .fh-topline span:nth-child(2) {
+    display: none;
+  }
+
+  .fh-main {
+    padding: 45px 0 25px;
+  }
+
+  .fh-content h1 {
+    font-size: 65px;
+    letter-spacing: -4px;
+  }
+
+  .fh-eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .fh-description p {
+    font-size: 13px;
+  }
+
+  .fh-bottom-note {
+    gap: 12px;
+    font-size: 8px;
+  }
+
+  .fh-footer {
+    flex-wrap: wrap;
+    font-size: 8px;
+  }
+
+  .fh-visual-label,
+  .fh-visual-caption {
+    font-size: 8px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .farah-hero *,
+  .farah-hero *::before,
+  .farah-hero *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 </style>
 </head>
 
@@ -625,69 +1114,152 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
 </header>
 
 <main>
-<section class="hero" id="home">
-  <div class="container hero-grid">
-    <div class="reveal">
-      <div class="availability"><span class="dot"></span> AI • Technology • Software Development</div>
-      <p class="eyebrow">INTELLIGENCE · ENGINEERING · INNOVATION</p>
-      <h1>Building ideas<br>into <span class="gradient">intelligent</span><br>solutions.</h1>
-      <h2>AI & Technology Developer</h2>
-<p>
-  I am passionate about exploring how intelligent systems can transform
-  complex challenges into practical solutions. From artificial intelligence
-  and algorithmic thinking to modern software experiences, I enjoy turning
-  creative ideas into meaningful technology. My goal is to build solutions
-  that are thoughtful, useful, and driven by real-world problems.
-</p>
-      <div class="hero-buttons">
-        <a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
-        <a href="#about" class="btn btn-outline">Discover More</a>
-      </div>
-      <div class="social-links">
-        <a href="#contact">Email</a>
-        <a href="#contact">LinkedIn</a>
-        <a href="#contact">GitHub</a>
-      </div>
+
+<section class="farah-hero" id="home">
+  <div class="fh-noise"></div>
+
+  <div class="container fh-container">
+
+    <div class="fh-topline">
+      <span>FARAH RUBAB</span>
+      <span>PORTFOLIO — AI & TECHNOLOGY</span>
+      <span>01 / 07</span>
     </div>
 
-    
-<div class="orb-wrap reveal">
-  <div class="orb">
-    <div class="network-grid"></div>
+    <div class="fh-main">
 
-    <svg class="network-lines" viewBox="0 0 320 320"
-         aria-hidden="true">
-      <g>
-        <path d="M65 90 L125 55 L190 80 L250 125" />
-        <path d="M65 90 L100 155 L165 145 L250 125" />
-        <path d="M125 55 L165 145 L215 215" />
-        <path d="M190 80 L165 145 L175 255" />
-        <path d="M100 155 L115 225 L175 255" />
-        <path d="M165 145 L215 215 L265 185" />
-        <path d="M250 125 L265 185" />
-        <path d="M115 225 L215 215" />
-        <path d="M65 90 L165 145" />
-        <path d="M125 55 L250 125" />
-      </g>
+      <div class="fh-content">
 
-      <g>
-        <circle cx="65" cy="90" r="5"/>
-        <circle cx="125" cy="55" r="5"/>
-        <circle cx="190" cy="80" r="5"/>
-        <circle cx="250" cy="125" r="5"/>
-        <circle cx="100" cy="155" r="5"/>
-        <circle cx="165" cy="145" r="7"/>
-        <circle cx="215" cy="215" r="5"/>
-        <circle cx="115" cy="225" r="5"/>
-        <circle cx="175" cy="255" r="5"/>
-        <circle cx="265" cy="185" r="5"/>
-      </g>
-    </svg>
-  </div>
-</div>
+        <div class="fh-status">
+          <span class="fh-status-dot"></span>
+          EXPLORING THE FUTURE OF INTELLIGENCE
+        </div>
+
+        <p class="fh-eyebrow">
+          ARTIFICIAL INTELLIGENCE · SOFTWARE · INNOVATION
+        </p>
+
+        <h1>
+          Think<br>
+          <span class="fh-outline">Beyond</span><br>
+          <span class="fh-highlight">Limits.</span>
+        </h1>
+
+        <div class="fh-description">
+          <span class="fh-side-line"></span>
+          <div>
+            <h2>Farah Rubab</h2>
+            <p>
+              Exploring the intersection of artificial intelligence,
+              intelligent systems and creative technology. I turn
+              curiosity into experiments, concepts into applications,
+              and complex ideas into meaningful digital experiences.
+            </p>
+          </div>
+        </div>
+
+        <div class="fh-actions">
+          <a href="#projects" class="fh-primary">
+            EXPLORE MY PROJECTS <span>↗</span>
+          </a>
+
+          <a href="#about" class="fh-secondary">
+            GET TO KNOW ME <span>→</span>
+          </a>
+        </div>
+
+        <div class="fh-bottom-note">
+          <span>01 — INTELLIGENCE</span>
+          <span>02 — CREATIVITY</span>
+          <span>03 — POSSIBILITY</span>
+        </div>
+
+      </div>
+
+      <div class="fh-visual">
+
+        <div class="fh-visual-label">
+          <span>NEURAL SYSTEMS</span>
+          <span>01 / ACTIVE EXPLORATION</span>
+        </div>
+
+        <div class="fh-artwork">
+
+          <div class="fh-halo"></div>
+          <div class="fh-ring fh-ring-one"></div>
+          <div class="fh-ring fh-ring-two"></div>
+          <div class="fh-ring fh-ring-three"></div>
+
+          <div class="fh-core">
+            <div class="fh-core-inner"></div>
+          </div>
+
+          <svg class="fh-network"
+               viewBox="0 0 500 500"
+               aria-hidden="true">
+
+            <defs>
+              <radialGradient id="fhGlow">
+                <stop offset="0%" stop-color="#E98270"/>
+                <stop offset="100%" stop-color="#B58ACB"/>
+              </radialGradient>
+            </defs>
+
+            <g class="fh-connections">
+              <path d="M250 65 L145 130 L100 245 L175 355 L250 435"/>
+              <path d="M250 65 L355 130 L400 245 L325 355 L250 435"/>
+              <path d="M145 130 L250 185 L355 130"/>
+              <path d="M100 245 L250 250 L400 245"/>
+              <path d="M175 355 L250 315 L325 355"/>
+              <path d="M145 130 L175 355"/>
+              <path d="M355 130 L325 355"/>
+              <path d="M100 245 L250 185 L400 245"/>
+              <path d="M175 355 L250 250 L325 355"/>
+              <path d="M250 65 L250 185 L250 315 L250 435"/>
+              <path d="M100 245 L175 355 L325 355 L400 245"/>
+              <path d="M145 130 L250 315 L355 130"/>
+            </g>
+
+            <g class="fh-nodes">
+              <circle cx="250" cy="65" r="8"/>
+              <circle cx="145" cy="130" r="7"/>
+              <circle cx="355" cy="130" r="7"/>
+              <circle cx="100" cy="245" r="8"/>
+              <circle cx="400" cy="245" r="8"/>
+              <circle cx="175" cy="355" r="7"/>
+              <circle cx="325" cy="355" r="7"/>
+              <circle cx="250" cy="435" r="8"/>
+              <circle cx="250" cy="185" r="9"/>
+              <circle cx="250" cy="250" r="12"/>
+              <circle cx="250" cy="315" r="9"/>
+            </g>
+
+          </svg>
+
+          <div class="fh-orbit-dot fh-dot-one"></div>
+          <div class="fh-orbit-dot fh-dot-two"></div>
+          <div class="fh-orbit-dot fh-dot-three"></div>
+
+        </div>
+
+        <div class="fh-visual-caption">
+          <span>CONNECTIONS CREATE POSSIBILITIES.</span>
+          <span>FIG. 001</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="fh-footer">
+      <span>ARTIFICIAL INTELLIGENCE</span>
+      <span>DESIGNED TO EXPLORE WHAT'S POSSIBLE</span>
+      <a href="#about">SCROLL TO DISCOVER ↓</a>
+    </div>
 
   </div>
 </section>
+
 
 
 <section id="about">
