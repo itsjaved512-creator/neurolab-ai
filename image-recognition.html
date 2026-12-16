@@ -606,11 +606,75 @@ ${personColors.length
   ${visualSummary}
 </div>
 
+<button id="downloadReport" style="
+  width:100%;
+  padding:14px;
+  margin:20px 0;
+  background:linear-gradient(90deg,#8b5cf6,#3b82f6);
+  color:white;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+">
+  Download AI Analysis Report
+</button>
+
       <p class="status">
         AI predictions may not always be accurate.
         This system does not identify a person's real-world identity.
       </p>
     `;
+
+const downloadButton = document.getElementById("downloadReport");
+
+downloadButton.addEventListener("click", () => {
+  const report = `
+AI VISUAL INTELLIGENCE REPORT
+=============================
+
+SCENE UNDERSTANDING
+${visualSummary.replace(/<[^>]*>/g, " ").trim()}
+
+DETECTED OBJECTS
+${detections.map(item =>
+  `${item.class}: ${(item.score * 100).toFixed(1)}% confidence`
+).join("\n")}
+
+IMAGE CLASSIFICATION
+${predictions.map(item =>
+  `${item.className}: ${(item.probability * 100).toFixed(1)}%`
+).join("\n")}
+
+DOMINANT COLOURS
+${dominantColors.map(color =>
+  `${color.hex}: ${color.percentage}%`
+).join("\n")}
+
+PERSON APPEARANCE COLOURS
+${personColors.map(person =>
+  `Person ${person.personNumber}: ${person.colors.map(c =>
+    `${c.hex} (${c.percentage}%)`
+  ).join(", ")}`
+).join("\n")}
+
+Note: AI predictions are estimates and may be inaccurate.
+The system does not identify real-world identities.
+`;
+
+  const blob = new Blob([report], {
+    type: "text/plain"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "AI-Visual-Analysis-Report.txt";
+  link.click();
+
+  URL.revokeObjectURL(url);
+});
 
     statusText.textContent = "Analysis completed successfully.";
 
