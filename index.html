@@ -1906,6 +1906,119 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
   flex-direction: column;
 }
 
+/* SECONDARY PROJECT VISUAL PREVIEWS */
+.secondary-project-preview {
+  min-height: 175px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.automation-preview {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(181,138,203,.28), transparent 40%),
+    linear-gradient(135deg, #38283B, #292438);
+}
+
+.automation-preview-symbol {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 20px;
+  background: rgba(255,255,255,.08);
+  color: #D8B7EB;
+  font-size: 42px;
+  z-index: 1;
+}
+
+.automation-preview-lines {
+  position: absolute;
+  right: 12%;
+  display: grid;
+  gap: 12px;
+  width: 90px;
+}
+
+.automation-preview-lines span {
+  height: 5px;
+  border-radius: 10px;
+  background: rgba(216,183,235,.45);
+}
+
+.automation-preview-lines span:nth-child(2) {
+  width: 70%;
+}
+
+.automation-preview-lines span:nth-child(3) {
+  width: 85%;
+}
+
+.invoice-preview {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(233,130,112,.25), transparent 40%),
+    linear-gradient(135deg, #402D36, #292438);
+}
+
+.invoice-preview-sheet {
+  width: 155px;
+  min-height: 120px;
+  padding: 15px;
+  background: #FFF7F1;
+  border-radius: 7px;
+  transform: rotate(-4deg);
+  box-shadow: 0 12px 28px rgba(0,0,0,.25);
+}
+
+.invoice-preview-header,
+.invoice-preview-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #513C48;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.invoice-preview-line {
+  height: 4px;
+  width: 100%;
+  margin-top: 14px;
+  border-radius: 5px;
+  background: #E7D9D4;
+}
+
+.invoice-preview-line.short {
+  width: 65%;
+  margin-top: 8px;
+}
+
+.invoice-preview-total {
+  border-top: 1px solid #E7D9D4;
+  padding-top: 9px;
+  margin-top: 17px;
+}
+
+.invoice-preview-total strong {
+  color: #A94F55;
+  font-size: 8px;
+}
+
+.preview-caption {
+  position: absolute;
+  bottom: 13px;
+  left: 15px;
+  color: rgba(255,255,255,.65);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
 .secondary-project-icon {
   width: 54px;
   height: 54px;
@@ -2309,44 +2422,65 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
       </div>
     </article>
 
-    <!-- SECONDARY PROJECTS -->
-    <div class="secondary-project-grid">
+   
+<!-- SECONDARY PROJECTS -->
+<div class="secondary-project-grid">
 
-      <article class="secondary-project-card">
-        <div class="secondary-project-icon automation-icon">
-          <span>⌘</span>
-        </div>
-        <div class="secondary-project-content">
-          <span class="secondary-project-label">02 — AI AUTOMATION</span>
-          <span class="secondary-status">Completed Project</span>
-          <h3>Automation System</h3>
-          <p>A practical automation project designed to simplify tasks and reduce repetitive manual work through automated workflows.</p>
-          <div class="featured-project-tags">
-            <span>Automation</span>
-            <span>Workflows</span>
-            <span>AI</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="secondary-project-card">
-        <div class="secondary-project-icon invoice-icon">
-          <span>▤</span>
-        </div>
-        <div class="secondary-project-content">
-          <span class="secondary-project-label">03 — SOFTWARE TOOL</span>
-          <span class="secondary-status">Completed Project</span>
-          <h3>Invoice Generator</h3>
-          <p>A software project designed to make invoice creation more convenient and organized.</p>
-          <div class="featured-project-tags">
-            <span>Software</span>
-            <span>Invoice Generation</span>
-          </div>
-        </div>
-      </article>
-
+  <article class="secondary-project-card">
+    <div class="secondary-project-preview automation-preview">
+      <div class="automation-preview-symbol">⌘</div>
+      <div class="automation-preview-lines">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <span class="preview-caption">AUTOMATED WORKFLOW</span>
     </div>
-  </div>
+
+    <div class="secondary-project-content">
+      <span class="secondary-project-label">02 — AI AUTOMATION</span>
+      <span class="secondary-status">Completed Project</span>
+      <h3>Automation System</h3>
+      <p>A practical automation project designed to simplify tasks and reduce repetitive manual work through automated workflows.</p>
+      <div class="featured-project-tags">
+        <span>Automation</span>
+        <span>Workflows</span>
+        <span>AI</span>
+      </div>
+    </div>
+  </article>
+
+  <article class="secondary-project-card">
+    <div class="secondary-project-preview invoice-preview">
+      <div class="invoice-preview-sheet">
+        <div class="invoice-preview-header">
+          <span>INVOICE</span>
+          <span>№ 001</span>
+        </div>
+        <div class="invoice-preview-line"></div>
+        <div class="invoice-preview-line short"></div>
+        <div class="invoice-preview-total">
+          <span>TOTAL</span>
+          <strong>GENERATED</strong>
+        </div>
+      </div>
+      <span class="preview-caption">INVOICE GENERATION</span>
+    </div>
+
+    <div class="secondary-project-content">
+      <span class="secondary-project-label">03 — SOFTWARE TOOL</span>
+      <span class="secondary-status">Completed Project</span>
+      <h3>Invoice Generator</h3>
+      <p>A software project designed to make invoice creation more convenient and organized.</p>
+      <div class="featured-project-tags">
+        <span>Software</span>
+        <span>Invoice Generation</span>
+      </div>
+    </div>
+  </article>
+
+</div>
+
 </section>
 
 
