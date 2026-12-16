@@ -1959,6 +1959,92 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
   width: 85%;
 }
 
+/* PLANNED PROJECT PREVIEWS */
+.learning-preview {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(181,138,203,.3), transparent 40%),
+    linear-gradient(135deg, #38283B, #292438);
+}
+
+.learning-preview-window {
+  width: 205px;
+  padding: 18px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.18);
+  color: #FFF5EF;
+  transform: rotate(-3deg);
+}
+
+.learning-preview-window > span {
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  font-weight: 800;
+}
+
+.learning-preview-bar {
+  height: 5px;
+  width: 100%;
+  margin-top: 15px;
+  border-radius: 5px;
+  background: rgba(255,255,255,.35);
+}
+
+.learning-preview-bar.short {
+  width: 65%;
+  margin-top: 8px;
+}
+
+.learning-preview-button {
+  margin-top: 17px;
+  padding: 8px;
+  border-radius: 5px;
+  background: rgba(233,130,112,.3);
+  color: #FFE1D7;
+  font-size: 9px;
+  text-align: center;
+}
+
+.research-preview {
+  background:
+    radial-gradient(circle at 80% 20%, rgba(233,130,112,.25), transparent 40%),
+    linear-gradient(135deg, #402D36, #292438);
+}
+
+.research-preview-symbol {
+  font-size: 70px;
+  color: #EBA18D;
+  z-index: 1;
+}
+
+.research-preview-lines {
+  position: absolute;
+  right: 12%;
+  display: grid;
+  gap: 12px;
+  width: 85px;
+}
+
+.research-preview-lines span {
+  height: 5px;
+  border-radius: 10px;
+  background: rgba(235,161,141,.45);
+}
+
+.research-preview-lines span:nth-child(2) {
+  width: 70%;
+}
+
+.research-preview-lines span:nth-child(3) {
+  width: 85%;
+}
+
+.planned-status {
+  color: #C6A2DE;
+  background: rgba(181,138,203,.10);
+  border-color: rgba(181,138,203,.28);
+}
+
 .invoice-preview {
   background:
     radial-gradient(circle at 85% 15%, rgba(233,130,112,.25), transparent 40%),
@@ -2478,6 +2564,54 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
       </div>
     </div>
   </article>
+
+<article class="secondary-project-card">
+  <div class="secondary-project-preview learning-preview">
+    <div class="learning-preview-window">
+      <span>AI LEARNING STUDIO</span>
+      <div class="learning-preview-bar"></div>
+      <div class="learning-preview-bar short"></div>
+      <div class="learning-preview-button">Explore AI Concepts ↗</div>
+    </div>
+    <span class="preview-caption">INTERACTIVE AI EDUCATION</span>
+  </div>
+
+  <div class="secondary-project-content">
+    <span class="secondary-project-label">04 — AI WEB DEVELOPMENT</span>
+    <span class="secondary-status planned-status">Planned Project</span>
+    <h3>AI Interactive Learning Platform</h3>
+    <p>An interactive web learning environment designed to help users explore AI concepts through explanations, guided activities and practical exercises.</p>
+    <div class="featured-project-tags">
+      <span>Web Development</span>
+      <span>Artificial Intelligence</span>
+      <span>Interactive Learning</span>
+    </div>
+  </div>
+</article>
+
+<article class="secondary-project-card">
+  <div class="secondary-project-preview research-preview">
+    <div class="research-preview-symbol">✧</div>
+    <div class="research-preview-lines">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <span class="preview-caption">INTELLIGENT RESEARCH</span>
+  </div>
+
+  <div class="secondary-project-content">
+    <span class="secondary-project-label">05 — PLANNED AI PROJECT</span>
+    <span class="secondary-status planned-status">Planned Project</span>
+    <h3>AI-Powered Research Assistant</h3>
+    <p>An intelligent research application concept designed to help users explore topics, organize information and create structured research summaries.</p>
+    <div class="featured-project-tags">
+      <span>AI Assistant</span>
+      <span>Research</span>
+      <span>Intelligent Systems</span>
+    </div>
+  </div>
+</article>
 
 </div>
 
