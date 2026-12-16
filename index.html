@@ -1668,6 +1668,292 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
   }
 }
 
+/* FEATURED PROJECTS */
+.featured-projects {
+  padding: 100px 0;
+}
+
+.featured-projects-inner {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+.featured-projects-heading {
+  max-width: 650px;
+  margin-bottom: 38px;
+}
+
+.featured-projects-heading h2 {
+  font-size: clamp(30px, 4vw, 43px);
+  margin: 10px 0;
+  color: var(--text);
+}
+
+.featured-projects-heading h2 span {
+  color: var(--accent);
+}
+
+.featured-projects-heading > p:last-child {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.featured-project-card,
+.secondary-project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.featured-project-card:hover,
+.secondary-project-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+.featured-project-card {
+  padding: 28px;
+  margin-bottom: 22px;
+}
+
+.featured-project-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.featured-project-label,
+.secondary-project-label {
+  display: block;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.featured-project-top h3 {
+  color: var(--text);
+  font-size: 25px;
+  margin: 0;
+}
+
+.featured-status,
+.secondary-status {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 30px;
+  white-space: nowrap;
+  color: #56D6A0;
+  background: rgba(86,214,160,.10);
+  border: 1px solid rgba(86,214,160,.25);
+}
+
+.featured-project-visual {
+  min-height: 205px;
+  padding: 30px;
+  border-radius: 13px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(181,138,203,.28), transparent 35%),
+    linear-gradient(115deg, #38283B, #292438 65%, #3B2C42);
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  position: relative;
+  overflow: hidden;
+}
+
+.booking-visual-icon {
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.07);
+  color: #F4A18D;
+  font-size: 42px;
+}
+
+.booking-visual-content {
+  position: relative;
+  z-index: 1;
+}
+
+.booking-visual-content > span {
+  color: #EBA18D;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.booking-visual-content h4 {
+  color: #FFF5EF;
+  font-size: clamp(18px, 3vw, 26px);
+  margin: 9px 0;
+}
+
+.booking-visual-content p {
+  color: #D3C1CB;
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.booking-visual-decoration {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(233,130,112,.22);
+  border-radius: 50%;
+  right: -35px;
+  bottom: -105px;
+  box-shadow: 0 0 0 22px rgba(233,130,112,.04),
+              0 0 0 45px rgba(181,138,203,.04);
+}
+
+.featured-project-description {
+  color: var(--muted);
+  line-height: 1.85;
+  font-size: 14px;
+  max-width: 850px;
+  margin: 23px 0;
+}
+
+.featured-project-bottom {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.featured-project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.featured-project-tags span {
+  color: var(--muted);
+  font-size: 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--surface2);
+}
+
+.featured-project-bottom > a {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.secondary-project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.secondary-project-card {
+  padding: 23px;
+}
+
+.secondary-project-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  margin-bottom: 22px;
+}
+
+.automation-icon {
+  color: #C6A2DE;
+  background: rgba(181,138,203,.13);
+}
+
+.invoice-icon {
+  color: #E98270;
+  background: rgba(233,130,112,.13);
+}
+
+.secondary-project-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.secondary-status {
+  font-size: 9px;
+  margin-bottom: 13px;
+  color: #E6B77B;
+  background: rgba(230,183,123,.09);
+  border-color: rgba(230,183,123,.25);
+}
+
+.secondary-project-content h3 {
+  color: var(--text);
+  font-size: 19px;
+  margin: 0 0 10px;
+}
+
+.secondary-project-content p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 20px;
+}
+
+@media (max-width: 650px) {
+  .featured-projects {
+    padding: 70px 0;
+  }
+
+  .featured-project-card {
+    padding: 18px;
+  }
+
+  .featured-project-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .featured-project-visual {
+    padding: 22px;
+    min-height: 190px;
+    gap: 15px;
+  }
+
+  .booking-visual-icon {
+    width: 55px;
+    height: 55px;
+    font-size: 30px;
+    border-radius: 15px;
+  }
+
+  .secondary-project-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .featured-project-visual {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
 </style>
 </head>
 
@@ -1918,79 +2204,88 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
 
 
 
+<section class="featured-projects" id="projects">
+  <div class="featured-projects-inner">
 
-<section class="projects-v2" id="projects">
-  <div class="projects-v2-inner">
-
-    <div class="projects-v2-heading">
-      <p class="section-label">MY WORK</p>
-      <h2>Projects & <span>Experiments.</span></h2>
-      <p>Practical applications of artificial intelligence, intelligent automation and software development.</p>
+    <div class="featured-projects-heading">
+      <p class="section-label">SELECTED WORK</p>
+      <h2>Projects built with <span>purpose.</span></h2>
+      <p>Practical applications of AI, intelligent automation and software development.</p>
     </div>
 
-    <div class="project-showcase">
-
-      <article class="project-card">
-        <h3>AI Booking Agent</h3>
-        <p>An AI-powered appointment workflow that collects booking details, checks calendar availability and prevents scheduling conflicts through conversational interaction.</p>
-        <div class="project-tags">
-          <span>AI Agent</span><span>Automation</span><span>Scheduling</span>
+    <!-- FEATURED PROJECT -->
+    <article class="featured-project-card">
+      <div class="featured-project-top">
+        <div>
+          <span class="featured-project-label">01 — FEATURED PROJECT</span>
+          <h3>AI Booking Agent</h3>
         </div>
-        <div class="project-link">Working Project ↗</div>
+        <span class="featured-status">Working Project</span>
+      </div>
+
+      <div class="featured-project-visual">
+        <div class="booking-visual-icon">
+          <span>✳</span>
+        </div>
+        <div class="booking-visual-content">
+          <span>INTELLIGENT AUTOMATION</span>
+          <h4>Appointment management, made smarter.</h4>
+          <p>Collect details. Check availability. Prevent conflicts.</p>
+        </div>
+        <div class="booking-visual-decoration"></div>
+      </div>
+
+      <p class="featured-project-description">
+        An AI-powered appointment workflow that collects booking details,
+        checks Google Calendar availability, prevents scheduling conflicts
+        and supports appointment management through conversational interaction.
+      </p>
+
+      <div class="featured-project-bottom">
+        <div class="featured-project-tags">
+          <span>AI Agent</span>
+          <span>Automation</span>
+          <span>Google Calendar</span>
+          <span>n8n</span>
+        </div>
+        <a href="#contact">Project Enquiry ↗</a>
+      </div>
+    </article>
+
+    <!-- SECONDARY PROJECTS -->
+    <div class="secondary-project-grid">
+
+      <article class="secondary-project-card">
+        <div class="secondary-project-icon automation-icon">
+          <span>⌘</span>
+        </div>
+        <div class="secondary-project-content">
+          <span class="secondary-project-label">02 — AI AUTOMATION</span>
+          <span class="secondary-status">Completed Project</span>
+          <h3>Automation System</h3>
+          <p>A practical automation project designed to simplify tasks and reduce repetitive manual work through automated workflows.</p>
+          <div class="featured-project-tags">
+            <span>Automation</span>
+            <span>Workflows</span>
+            <span>AI</span>
+          </div>
+        </div>
       </article>
 
-      <article class="project-card">
-        <h3>Automation System</h3>
-        <p>A practical automation project designed to simplify tasks and reduce repetitive manual work through automated workflows.</p>
-        <div class="project-tags">
-          <span>AI Automation</span><span>Workflows</span>
+      <article class="secondary-project-card">
+        <div class="secondary-project-icon invoice-icon">
+          <span>▤</span>
         </div>
-        <div class="project-link">Project Enquiry ↗</div>
-      </article>
-
-      <article class="project-card">
-        <h3>Invoice Generator</h3>
-        <p>A software project designed to make invoice creation more convenient and organized.</p>
-        <div class="project-tags">
-          <span>Software</span><span>Invoice Generation</span>
+        <div class="secondary-project-content">
+          <span class="secondary-project-label">03 — SOFTWARE TOOL</span>
+          <span class="secondary-status">Completed Project</span>
+          <h3>Invoice Generator</h3>
+          <p>A software project designed to make invoice creation more convenient and organized.</p>
+          <div class="featured-project-tags">
+            <span>Software</span>
+            <span>Invoice Generation</span>
+          </div>
         </div>
-        <div class="project-link">Project Enquiry ↗</div>
-      </article>
-
-      <article class="project-card">
-        <h3>AI Pathfinding Visualizer</h3>
-        <p>An interactive experiment demonstrating search algorithms and intelligent pathfinding through visual exploration.</p>
-        <div class="project-tags">
-          <span>BFS</span><span>DFS</span><span>A* Search</span>
-        </div>
-        <a href="#digital-lab" class="project-link">Explore Experiment ↗</a>
-      </article>
-
-      <article class="project-card">
-        <h3>Rule-Based Reasoning System</h3>
-        <p>An inference system that applies IF-THEN rules to process information and produce logical conclusions.</p>
-        <div class="project-tags">
-          <span>Inference Engine</span><span>Logic</span><span>Knowledge Representation</span>
-        </div>
-        <a href="#digital-lab" class="project-link">Explore Experiment ↗</a>
-      </article>
-
-      <article class="project-card">
-        <h3>Bayesian Probability Calculator</h3>
-        <p>An interactive experiment demonstrating Bayesian reasoning and probability updates using evidence.</p>
-        <div class="project-tags">
-          <span>Bayes' Theorem</span><span>Probability</span><span>Data Analysis</span>
-        </div>
-        <a href="#digital-lab" class="project-link">Explore Experiment ↗</a>
-      </article>
-
-      <article class="project-card">
-        <h3>Minimax AI Game</h3>
-        <p>An interactive Tic-Tac-Toe game demonstrating AI decision-making using the Minimax algorithm.</p>
-        <div class="project-tags">
-          <span>Minimax</span><span>Game Theory</span><span>Decision Making</span>
-        </div>
-        <a href="#digital-lab" class="project-link">Play Against AI ↗</a>
       </article>
 
     </div>
