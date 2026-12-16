@@ -388,6 +388,57 @@ function getDominantColors(image, count = 5) {
     });
 }
 
+function getPersonColorAnalysis(image, detections) {
+  const people = detections.filter(item => item.class === "person");
+
+  return people.map((person, index) => {
+    const [x, y, boxWidth, boxHeight] = person.bbox;
+
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = 100;
+    canvas.height = 100;
+
+    ctx.drawImage(
+      image,
+      x, y, boxWidth, boxHeight,
+      0, 0, 100, 100
+    );
+
+    const pixels = ctx.getImageData(0, 0, 100, 100).data;
+    const colorCounts = {};
+
+    for (let i = 0; i < pixels.length; i += 16) {
+      const r = Math.min(255, Math.round(pixels[i] / 32) * 32);
+      const g = Math.min(255, Math.round(pixels[i + 1] / 32) * 32);
+      const b = Math.min(255, Math.round(pixels[i + 2] / 32) * 32);
+
+      const hex = "#" + [r, g, b]
+        .map(v => v.toString(16).padStart(2, "0"))
+        .join("");
+
+      colorCounts[hex] = (colorCounts[hex] || 0) + 1;
+    }
+
+    const totalSamples = Object.values(colorCounts)
+      .reduce((sum, value) => sum + value, 0);
+
+    const colors = Object.entries(colorCounts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 4)
+      .map(([hex, value]) => ({
+        hex,
+        percentage: ((value / totalSamples) * 100).toFixed(1)
+      }));
+
+    return {
+      personNumber: index + 1,
+      colors
+    };
+  });
+}
+
 function generateVisualSummary(detections) {
   if (!detections.length) {
     return "No recognizable objects were detected in this image.";
@@ -442,6 +493,7 @@ function generateVisualSummary(detections) {
     drawDetectionBoxes(detections);
     const predictions = await model.classify(preview, 3);
     const dominantColors = getDominantColors(preview, 5);
+    const personColors = getPersonColorAnalysis(preview, detections);
     const visualSummary = generateVisualSummary(detections);
     const objectResults = detections.length
       ? detections.map((item, index) => {
@@ -510,6 +562,41 @@ function generateVisualSummary(detections) {
     </div>
   `).join("")}
 </div>
+
+<h3 style="margin:25px 0 15px">
+  Person Appearance Analysis
+</h3>
+
+${personColors.length
+  ? personColors.map(person => `
+      <div class="result">
+        <strong>Person ${person.personNumber}</strong>
+        <p class="status">
+          Approximate colours in detected person region
+        </p>
+
+        <div style="
+          display:grid;
+          grid-template-columns:repeat(4,1fr);
+          gap:10px;
+          margin-top:12px;
+        ">
+          ${person.colors.map(color => `
+            <div>
+              <div style="
+                height:45px;
+                background:${color.hex};
+                border-radius:8px;
+              "></div>
+              <p class="status">${color.hex}</p>
+              <p class="status">${color.percentage}%</p>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `).join("")
+  : `<p class="status">No people were detected in this image.</p>`
+}
 
 <h3 style="margin:25px 0 15px">
   Scene Understanding
