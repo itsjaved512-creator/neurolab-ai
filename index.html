@@ -1377,6 +1377,103 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
   }
 }
 
+/* ABOUT SECTION REDESIGN */
+
+.about-v2 {
+  padding: 100px 0;
+  background: var(--surface);
+}
+
+.about-v2-inner {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+.about-v2-heading {
+  max-width: 750px;
+  margin-bottom: 55px;
+}
+
+.about-v2-label {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.about-v2-heading h2 {
+  color: var(--text);
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  margin: 0;
+}
+
+.about-v2-heading h2 span {
+  color: var(--accent);
+}
+
+.about-v2-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 75px;
+  align-items: start;
+}
+
+.about-v2-main p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 0 0 20px;
+}
+
+.about-v2-values {
+  border-top: 1px solid var(--border);
+}
+
+.about-v2-item {
+  display: flex;
+  gap: 22px;
+  padding: 23px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.about-v2-item > span {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  padding-top: 4px;
+}
+
+.about-v2-item h3 {
+  color: var(--text);
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.about-v2-item p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+@media(max-width: 750px) {
+  .about-v2 {
+    padding: 70px 0;
+  }
+
+  .about-v2-heading {
+    margin-bottom: 35px;
+  }
+
+  .about-v2-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+
 </style>
 </head>
 
@@ -1488,73 +1585,69 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
 </section>
 
 
+<section class="about-v2" id="about">
+  <div class="about-v2-inner">
 
+    <div class="about-v2-heading">
+      <p class="about-v2-label">GET TO KNOW ME</p>
+      <h2>Driven by curiosity.<br>
+        <span>Inspired by intelligence.</span>
+      </h2>
+    </div>
 
-<section id="about">
-  <div class="container reveal">
-    <p class="eyebrow">01 — ABOUT</p>
+    <div class="about-v2-grid">
 
-    <h2 class="section-title">
-      Engineering ideas.<br>
-      <span class="gradient">Exploring intelligence.</span>
-    </h2>
-
-    <div class="about-grid">
-
-      <div class="about-copy">
+      <div class="about-v2-main">
         <p>
-          I am Farah Rubab, an aspiring technology developer
-          with a strong interest in artificial intelligence,
-          intelligent systems and modern software engineering.
-          I am fascinated by how machines can learn, reason,
-          recognize patterns and make decisions.
+          I'm Farah Rubab, passionate about artificial intelligence,
+          intelligent systems and modern technology.
         </p>
 
         <p>
-          My work and exploration involve understanding
-          algorithms, developing interactive applications
-          and experimenting with AI concepts. I enjoy
-          transforming theoretical ideas into practical
-          experiences that demonstrate how intelligent
-          technology can solve meaningful problems.
+          I enjoy exploring how machines reason, recognize patterns
+          and make decisions. My interests include AI concepts,
+          algorithms, programming and interactive software development.
         </p>
 
         <p>
-          For me, technology is more than writing code.
-          It is about asking better questions, thinking
-          critically and continuously exploring new
-          possibilities. I aim to create digital solutions
-          that combine intelligence, creativity and
-          real-world value.
+          I believe the best way to understand technology is to
+          experiment, build and continuously learn. My goal is to
+          turn ideas into practical experiences that demonstrate
+          the possibilities of intelligent systems.
         </p>
       </div>
 
-      <div class="principles">
+      <div class="about-v2-values">
 
-        <div class="principle">
-          <h3>Intelligent Thinking</h3>
-          <p>Exploring AI, reasoning, algorithms and the foundations of intelligent systems.</p>
+        <div class="about-v2-item">
+          <span>01</span>
+          <div>
+            <h3>Curiosity</h3>
+            <p>Exploring ideas and discovering how intelligent technology works.</p>
+          </div>
         </div>
 
-        <div class="principle">
-          <h3>Technical Exploration</h3>
-          <p>Experimenting with programming, software development and emerging technologies.</p>
+        <div class="about-v2-item">
+          <span>02</span>
+          <div>
+            <h3>Problem-solving</h3>
+            <p>Approaching challenges through logic, creativity and experimentation.</p>
+          </div>
         </div>
 
-        <div class="principle">
-          <h3>Creative Problem-Solving</h3>
-          <p>Turning challenging ideas into structured, practical and meaningful solutions.</p>
-        </div>
-
-        <div class="principle">
-          <h3>Continuous Evolution</h3>
-          <p>Learning, building, testing and improving through hands-on exploration.</p>
+        <div class="about-v2-item">
+          <span>03</span>
+          <div>
+            <h3>Continuous learning</h3>
+            <p>Building knowledge through practical work and exploration.</p>
+          </div>
         </div>
 
       </div>
     </div>
   </div>
 </section>
+
 
 
 <section id="expertise">
