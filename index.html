@@ -1110,6 +1110,273 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
   display: none;
 }
 
+/* NEW PROFESSIONAL HOMEPAGE */
+
+.home-v2 {
+  position: relative;
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 85px 0;
+  background: var(--bg);
+}
+
+.home-v2-inner {
+  width: min(1120px, 90%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.home-v2-content {
+  position: relative;
+  z-index: 2;
+}
+
+.home-v2-label {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.home-v2 h1 {
+  color: var(--text);
+  font-size: clamp(42px, 5vw, 66px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  font-weight: 750;
+  margin: 0 0 22px;
+}
+
+.home-v2 h1 span {
+  color: var(--accent);
+}
+
+.home-v2 h2 {
+  color: var(--blue);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 17px;
+}
+
+.home-v2-description {
+  max-width: 490px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.home-v2-buttons {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.home-v2-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 21px;
+  border-radius: 6px;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #211923 !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: .25s ease;
+}
+
+.home-v2-button:hover {
+  background: transparent;
+  color: var(--text) !important;
+  transform: translateY(-3px);
+}
+
+.home-v2-button span {
+  font-size: 16px;
+}
+
+.home-v2-link {
+  color: var(--text) !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: .25s ease;
+}
+
+.home-v2-link:hover {
+  color: var(--accent) !important;
+}
+
+.home-v2-note {
+  margin-top: 45px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .7px;
+}
+
+.home-v2-art {
+  min-height: 430px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.home-v2-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .12;
+  filter: blur(75px);
+}
+
+.home-v2-circle {
+  position: relative;
+  width: min(360px, 90%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, var(--surface2), var(--bg) 70%);
+  border: 1px solid var(--border);
+  box-shadow: 0 0 80px rgba(233,130,112,.08);
+}
+
+.home-v2-network {
+  position: relative;
+  z-index: 2;
+  width: 88%;
+  overflow: visible;
+}
+
+.home-v2-network .network-lines {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 1.5;
+  opacity: .7;
+}
+
+.home-v2-network .network-points {
+  fill: var(--accent);
+}
+
+.home-v2-network .network-points circle:nth-child(6) {
+  fill: var(--cyan);
+}
+
+.home-v2-core {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .12;
+  box-shadow: 0 0 45px 20px var(--accent);
+}
+
+.home-v2-orbit {
+  position: absolute;
+  inset: 9%;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-one {
+  transform: rotate(35deg) scaleY(.72);
+}
+
+.orbit-two {
+  transform: rotate(-35deg) scaleY(.72);
+}
+
+.orbit-three {
+  inset: 18%;
+  border-style: dashed;
+  opacity: .6;
+}
+
+.home-v2-art-label {
+  position: absolute;
+  bottom: 12px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.home-v2-art-label span {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+/* MOBILE LAYOUT */
+
+@media(max-width: 800px) {
+  .home-v2 {
+    padding: 65px 0 45px;
+  }
+
+  .home-v2-inner {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .home-v2-art {
+    min-height: 340px;
+  }
+
+  .home-v2-circle {
+    width: 290px;
+  }
+
+  .home-v2-note {
+    margin-top: 30px;
+  }
+}
+
+@media(max-width: 480px) {
+  .home-v2 h1 {
+    font-size: 43px;
+  }
+
+  .home-v2 h2 {
+    font-size: 17px;
+  }
+
+  .home-v2-description {
+    font-size: 14px;
+  }
+
+  .home-v2-buttons {
+    gap: 17px;
+  }
+
+  .home-v2-art {
+    min-height: 300px;
+  }
+
+  .home-v2-circle {
+    width: 255px;
+  }
+}
+
 </style>
 </head>
 
@@ -1138,149 +1405,88 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
 
 <main>
 
-<section class="farah-hero" id="home">
-  <div class="fh-noise"></div>
 
-  <div class="container fh-container">
+<section class="home-v2" id="home">
+  <div class="home-v2-inner">
 
-    <div class="fh-topline">
-      <span>FARAH RUBAB</span>
-      <span>PORTFOLIO — AI & TECHNOLOGY</span>
-      <span>01 / 07</span>
-    </div>
+    <div class="home-v2-content">
+      <p class="home-v2-label">
+        ARTIFICIAL INTELLIGENCE &amp; TECHNOLOGY
+      </p>
 
-    <div class="fh-main">
+      <h1>
+        Hello, I'm<br>
+        <span>Farah Rubab.</span>
+      </h1>
 
-      <div class="fh-content">
+      <h2>Exploring the future of intelligent technology.</h2>
 
-        <div class="fh-status">
-          <span class="fh-status-dot"></span>
-          EXPLORING THE FUTURE OF INTELLIGENCE
-        </div>
+      <p class="home-v2-description">
+        I explore artificial intelligence, intelligent systems
+        and software development, transforming ideas into
+        practical experiments and meaningful digital experiences.
+      </p>
 
-        <p class="fh-eyebrow">
-          ARTIFICIAL INTELLIGENCE · SOFTWARE · INNOVATION
-        </p>
+      <div class="home-v2-buttons">
+        <a href="#projects" class="home-v2-button">
+          Explore Projects <span>↗</span>
+        </a>
 
-        <h1>
-          Think<br>
-          <span class="fh-outline">Beyond</span><br>
-          <span class="fh-highlight">Limits.</span>
-        </h1>
-
-        <div class="fh-description">
-          <span class="fh-side-line"></span>
-          <div>
-            <h2>Farah Rubab</h2>
-            <p>
-              Exploring the intersection of artificial intelligence,
-              intelligent systems and creative technology. I turn
-              curiosity into experiments, concepts into applications,
-              and complex ideas into meaningful digital experiences.
-            </p>
-          </div>
-        </div>
-
-        <div class="fh-actions">
-          <a href="#projects" class="fh-primary">
-            EXPLORE PROJECTS <span>↗</span>
-          </a>
-
-          <a href="#about" class="fh-secondary">
-            GET TO KNOW ME <span>→</span>
-          </a>
-        </div>
-
-        <div class="fh-bottom-note">
-          <span>01 — INTELLIGENCE</span>
-          <span>02 — CREATIVITY</span>
-          <span>03 — POSSIBILITY</span>
-        </div>
-
+        <a href="#about" class="home-v2-link">
+          Discover My Journey
+        </a>
       </div>
 
-      <div class="fh-visual">
-
-        <div class="fh-visual-label">
-          <span>NEURAL SYSTEMS</span>
-          <span>01 / ACTIVE EXPLORATION</span>
-        </div>
-
-        <div class="fh-artwork">
-
-          <div class="fh-halo"></div>
-          <div class="fh-ring fh-ring-one"></div>
-          <div class="fh-ring fh-ring-two"></div>
-          <div class="fh-ring fh-ring-three"></div>
-
-          <div class="fh-core">
-            <div class="fh-core-inner"></div>
-          </div>
-
-          <svg class="fh-network"
-               viewBox="0 0 500 500"
-               aria-hidden="true">
-
-            <defs>
-              <radialGradient id="fhGlow">
-                <stop offset="0%" stop-color="#E98270"/>
-                <stop offset="100%" stop-color="#B58ACB"/>
-              </radialGradient>
-            </defs>
-
-            <g class="fh-connections">
-              <path d="M250 65 L145 130 L100 245 L175 355 L250 435"/>
-              <path d="M250 65 L355 130 L400 245 L325 355 L250 435"/>
-              <path d="M145 130 L250 185 L355 130"/>
-              <path d="M100 245 L250 250 L400 245"/>
-              <path d="M175 355 L250 315 L325 355"/>
-              <path d="M145 130 L175 355"/>
-              <path d="M355 130 L325 355"/>
-              <path d="M100 245 L250 185 L400 245"/>
-              <path d="M175 355 L250 250 L325 355"/>
-              <path d="M250 65 L250 185 L250 315 L250 435"/>
-              <path d="M100 245 L175 355 L325 355 L400 245"/>
-              <path d="M145 130 L250 315 L355 130"/>
-            </g>
-
-            <g class="fh-nodes">
-              <circle cx="250" cy="65" r="8"/>
-              <circle cx="145" cy="130" r="7"/>
-              <circle cx="355" cy="130" r="7"/>
-              <circle cx="100" cy="245" r="8"/>
-              <circle cx="400" cy="245" r="8"/>
-              <circle cx="175" cy="355" r="7"/>
-              <circle cx="325" cy="355" r="7"/>
-              <circle cx="250" cy="435" r="8"/>
-              <circle cx="250" cy="185" r="9"/>
-              <circle cx="250" cy="250" r="12"/>
-              <circle cx="250" cy="315" r="9"/>
-            </g>
-
-          </svg>
-
-          <div class="fh-orbit-dot fh-dot-one"></div>
-          <div class="fh-orbit-dot fh-dot-two"></div>
-          <div class="fh-orbit-dot fh-dot-three"></div>
-
-        </div>
-
-        <div class="fh-visual-caption">
-          <span>CONNECTIONS CREATE POSSIBILITIES.</span>
-        </div>
-
-      </div>
-
+      <p class="home-v2-note">
+        Curious mind. Creative thinking. Intelligent solutions.
+      </p>
     </div>
 
-    <div class="fh-footer">
-      <span>ARTIFICIAL INTELLIGENCE</span>
-      <span>DESIGNED TO EXPLORE WHAT'S POSSIBLE</span>
-      <a href="#about">SCROLL TO DISCOVER ↓</a>
+    <div class="home-v2-art">
+      <div class="home-v2-glow"></div>
+
+      <div class="home-v2-circle">
+        <div class="home-v2-orbit orbit-one"></div>
+        <div class="home-v2-orbit orbit-two"></div>
+        <div class="home-v2-orbit orbit-three"></div>
+
+        <svg viewBox="0 0 400 400" class="home-v2-network"
+             xmlns="http://www.w3.org/2000/svg">
+          <g class="network-lines">
+            <path d="M75 105 L155 65 L235 105 L320 75"/>
+            <path d="M75 105 L120 205 L200 165 L320 75"/>
+            <path d="M155 65 L200 165 L285 245"/>
+            <path d="M235 105 L200 165 L155 300"/>
+            <path d="M120 205 L155 300 L285 245"/>
+            <path d="M200 165 L320 205 L285 245"/>
+            <path d="M320 75 L320 205"/>
+            <path d="M75 105 L200 165"/>
+            <path d="M120 205 L320 205"/>
+          </g>
+          <g class="network-points">
+            <circle cx="75" cy="105" r="6"/>
+            <circle cx="155" cy="65" r="6"/>
+            <circle cx="235" cy="105" r="6"/>
+            <circle cx="320" cy="75" r="6"/>
+            <circle cx="120" cy="205" r="6"/>
+            <circle cx="200" cy="165" r="10"/>
+            <circle cx="320" cy="205" r="6"/>
+            <circle cx="155" cy="300" r="6"/>
+            <circle cx="285" cy="245" r="6"/>
+          </g>
+        </svg>
+
+        <div class="home-v2-core"></div>
+      </div>
+
+      <div class="home-v2-art-label">
+        <span></span> INTELLIGENT SYSTEMS
+      </div>
     </div>
 
   </div>
 </section>
+
 
 
 
