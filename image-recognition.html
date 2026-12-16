@@ -229,20 +229,29 @@ let selectedFile = null;
 let currentImageUrl = null;
 
 
+
 async function loadModel() {
   try {
     statusText.textContent = "Loading AI vision models...";
 
-    model = await mobilenet.load();
-    detectionModel = await cocoSsd.load();
+    // Load both AI models simultaneously
+    const [mobilenetModel, cocoModel] = await Promise.all([
+      mobilenet.load(),
+      cocoSsd.load()
+    ]);
+
+    model = mobilenetModel;
+    detectionModel = cocoModel;
 
     statusText.textContent =
       "AI models ready. Upload an image to begin.";
 
     analyzeBtn.disabled = !selectedFile;
+
   } catch (error) {
     statusText.textContent =
       "Could not load AI models. Check your internet connection and refresh.";
+
     console.error(error);
   }
 }
@@ -435,7 +444,8 @@ function getDominantColors(image, count = 5) {
     const key = `${r},${g},${b}`;
     colorCounts[key] = (colorCounts[key] || 0) + 1;
   }
-
+const totalSamples = Object.values(colorCounts)
+  .reduce((sum, value) => sum + value, 0);
   return Object.entries(colorCounts)
     .sort((a, b) => b[1] - a[1])
     .slice(0, count)
@@ -446,7 +456,7 @@ function getDominantColors(image, count = 5) {
         hex: "#" + [r, g, b]
           .map(v => Math.min(255, v).toString(16).padStart(2, "0"))
           .join(""),
-        percentage: ((value / 625) * 100).toFixed(1)
+        .percentage: ((value / totalSamples) * 100).toFixed(1)
       };
     });
 }
