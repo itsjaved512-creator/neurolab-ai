@@ -1474,6 +1474,200 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
   }
 }
 
+/* EXPERTISE AND PROJECTS */
+
+.expertise-v2,
+.projects-v2 {
+  padding: 90px 0;
+  background: var(--bg);
+}
+
+.expertise-v2-inner {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+.expertise-v2-heading,
+.projects-v2-heading {
+  max-width: 680px;
+  margin-bottom: 42px;
+}
+
+.expertise-v2-label,
+.projects-v2-label {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.expertise-v2-heading h2,
+.projects-v2-heading h2 {
+  color: var(--text);
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.2;
+  letter-spacing: -1.3px;
+  margin: 0 0 16px;
+}
+
+.expertise-v2-heading h2 span,
+.projects-v2-heading h2 span {
+  color: var(--accent);
+}
+
+.expertise-v2-heading > p:last-child,
+.projects-v2-heading > p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.expertise-v2-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.expertise-v2-card {
+  padding: 27px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: transform .25s ease, border-color .25s ease;
+}
+
+.expertise-v2-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.expertise-v2-number {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.expertise-v2-card h3 {
+  color: var(--text);
+  font-size: 19px;
+  margin: 18px 0 10px;
+}
+
+.expertise-v2-card > p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  min-height: 68px;
+}
+
+.expertise-v2-tags,
+.project-card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.expertise-v2-tags span {
+  color: var(--text);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 11px;
+}
+
+.projects-v2 {
+  background: var(--surface);
+}
+
+.projects-v2 .project-showcase {
+  margin-top: 35px;
+}
+
+.projects-v2 .project-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+  padding: 27px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: transform .25s ease, border-color .25s ease;
+}
+
+.projects-v2 .project-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+.project-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.project-category {
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.project-status {
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  padding: 5px 9px;
+  border-radius: 20px;
+}
+
+.projects-v2 .project-card h3 {
+  color: var(--text);
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.projects-v2 .project-card > p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.projects-v2 .project-card .tags {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.projects-v2 .project-card .tags span {
+  font-size: 10px;
+}
+
+.projects-v2 .project-link {
+  align-self: flex-start;
+  margin-top: 20px;
+}
+
+@media(max-width: 750px) {
+  .expertise-v2,
+  .projects-v2 {
+    padding: 65px 0;
+  }
+
+  .expertise-v2-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .expertise-v2-card > p {
+    min-height: auto;
+  }
+}
+
 </style>
 </head>
 
@@ -1650,184 +1844,181 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
 
 
 
-<section id="expertise">
-  <div class="container reveal">
+<section class="expertise-v2" id="expertise">
+  <div class="expertise-v2-inner">
 
-    <p class="eyebrow">02 — EXPERTISE</p>
+    <div class="expertise-v2-heading">
+      <p class="expertise-v2-label">AREAS OF EXPERTISE</p>
+      <h2>Knowledge that drives<br><span>intelligent solutions.</span></h2>
+      <p>Exploring artificial intelligence and applying technology to solve practical problems.</p>
+    </div>
 
-    <h2 class="section-title">
-      Technologies & <span class="gradient">capabilities.</span>
-    </h2>
+    <div class="expertise-v2-grid">
 
-    <p class="section-intro">
-      Exploring the technologies, computational concepts
-      and development practices behind intelligent
-      and innovative digital solutions.
-    </p>
-
-    <div class="cards">
-
-      <div class="skill-card">
-        <div class="skill-icon">✳</div>
+      <article class="expertise-v2-card">
+        <span class="expertise-v2-number">01</span>
         <h3>Artificial Intelligence</h3>
-        <p>
-          Exploring the foundations of intelligent systems,
-          machine learning concepts and AI-driven approaches
-          to solving practical problems.
-        </p>
-        <div class="tags">
-          <span class="tag">AI Fundamentals</span>
-          <span class="tag">Machine Learning Concepts</span>
-          <span class="tag">Intelligent Agents</span>
-          <span class="tag">Automation</span>
+        <p>Understanding intelligent systems, AI concepts, machine learning fundamentals and problem-solving approaches.</p>
+        <div class="expertise-v2-tags">
+          <span>AI Fundamentals</span>
+          <span>Intelligent Agents</span>
+          <span>Machine Learning Concepts</span>
         </div>
-      </div>
+      </article>
 
-      <div class="skill-card">
-        <div class="skill-icon">⌘</div>
+      <article class="expertise-v2-card">
+        <span class="expertise-v2-number">02</span>
+        <h3>AI Automation</h3>
+        <p>Building automation workflows that reduce repetitive work and make everyday processes more efficient.</p>
+        <div class="expertise-v2-tags">
+          <span>AI Agents</span>
+          <span>Workflow Automation</span>
+          <span>Process Automation</span>
+        </div>
+      </article>
+
+      <article class="expertise-v2-card">
+        <span class="expertise-v2-number">03</span>
         <h3>Programming & Logic</h3>
-        <p>
-          Developing computational thinking and writing
-          structured code to implement logical solutions
-          and solve programming challenges.
-        </p>
-        <div class="tags">
-          <span class="tag">Python</span>
-          <span class="tag">C++</span>
-          <span class="tag">Object-Oriented Programming</span>
-          <span class="tag">Problem-Solving</span>
+        <p>Developing logical solutions through programming, structured thinking and practical implementation.</p>
+        <div class="expertise-v2-tags">
+          <span>Python</span>
+          <span>C++</span>
+          <span>Object-Oriented Programming</span>
         </div>
-      </div>
+      </article>
 
-      <div class="skill-card">
-        <div class="skill-icon">◈</div>
-        <h3>Algorithms & Data Structures</h3>
-        <p>
-          Understanding how computational problems can
-          be solved efficiently through algorithms,
-          data organization and search strategies.
-        </p>
-        <div class="tags">
-          <span class="tag">BFS & DFS</span>
-          <span class="tag">A* Search</span>
-          <span class="tag">Data Structures</span>
-          <span class="tag">Minimax</span>
+      <article class="expertise-v2-card">
+        <span class="expertise-v2-number">04</span>
+        <h3>Algorithms & Intelligent Systems</h3>
+        <p>Exploring search strategies, reasoning techniques and decision-making algorithms.</p>
+        <div class="expertise-v2-tags">
+          <span>BFS & DFS</span>
+          <span>A* Search</span>
+          <span>Minimax</span>
+          <span>Bayesian Reasoning</span>
         </div>
-      </div>
+      </article>
 
-      <div class="skill-card">
-        <div class="skill-icon">⌘</div>
-        <h3>Web & Software Development</h3>
-        <p>
-          Designing responsive digital interfaces and
-          interactive applications by combining
-          frontend technologies with practical development.
-        </p>
-        <div class="tags">
-          <span class="tag">HTML5</span>
-          <span class="tag">CSS3</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">GitHub</span>
+      <article class="expertise-v2-card">
+        <span class="expertise-v2-number">05</span>
+        <h3>Software Development</h3>
+        <p>Creating functional digital applications and interactive experiences using modern development tools.</p>
+        <div class="expertise-v2-tags">
+          <span>JavaScript</span>
+          <span>HTML & CSS</span>
+          <span>GitHub</span>
         </div>
-      </div>
+      </article>
 
     </div>
   </div>
 </section>
 
 
-<section id="projects">
-  <div class="container reveal">
+<section class="projects-v2" id="projects">
+  <div class="container">
 
-    <p class="eyebrow">03 — SELECTED PROJECTS</p>
-
-    <h2 class="section-title">
-      Turning concepts into<br>
-      <span class="gradient">intelligent experiences.</span>
-    </h2>
-
-    <p class="section-intro">
-      A collection of interactive projects demonstrating artificial
-      intelligence, logical reasoning, search strategies and
-      intelligent decision-making.
-    </p>
+    <div class="projects-v2-heading">
+      <p class="projects-v2-label">SELECTED PROJECTS</p>
+      <h2>Ideas turned into<br><span>working solutions.</span></h2>
+      <p>A collection of AI experiments, automation systems and practical applications.</p>
+    </div>
 
     <div class="project-showcase">
 
       <article class="project-card">
-        <div class="project-number">01 · SEARCH & OPTIMIZATION</div>
+        <div class="project-topline">
+          <span class="project-category">AI AUTOMATION</span>
+          <span class="project-status">Working Project</span>
+        </div>
+        <h3>AI Booking Agent</h3>
+        <p>An AI-powered booking assistant designed to guide users through an appointment-booking workflow.</p>
+        <div class="tags">
+          <span>AI Agent</span>
+          <span>Automation</span>
+          <span>Booking Workflow</span>
+        </div>
+        <a href="#contact" class="project-link">Project Enquiry ↗</a>
+      </article>
+
+      <article class="project-card">
+        <div class="project-topline">
+          <span class="project-category">AUTOMATION</span>
+        </div>
+        <h3>Automation System</h3>
+        <p>A practical automation project focused on reducing repetitive tasks and improving workflow efficiency.</p>
+        <div class="tags">
+          <span>Workflow Automation</span>
+          <span>Process Design</span>
+        </div>
+        <a href="#contact" class="project-link">Project Enquiry ↗</a>
+      </article>
+
+      <article class="project-card">
+        <div class="project-topline">
+          <span class="project-category">SOFTWARE APPLICATION</span>
+        </div>
+        <h3>Invoice Generator</h3>
+        <p>An application designed to simplify invoice creation and organize essential billing information.</p>
+        <div class="tags">
+          <span>Invoice Generation</span>
+          <span>Software Development</span>
+        </div>
+        <a href="#contact" class="project-link">Project Enquiry ↗</a>
+      </article>
+
+      <article class="project-card">
+        <div class="project-topline">
+          <span class="project-category">AI & SEARCH</span>
+        </div>
         <h3>AI Pathfinding Visualizer</h3>
-        <p>
-          An interactive search environment that demonstrates how
-          BFS, DFS and A* explore possible routes through a maze.
-          Compare their search behaviour and visualize the final path.
-        </p>
+        <p>Visualizes search algorithms including BFS, DFS and A* to demonstrate how intelligent systems find paths.</p>
         <div class="tags">
-          <span class="tag">BFS</span>
-          <span class="tag">DFS</span>
-          <span class="tag">A* Search</span>
-          <span class="tag">JavaScript</span>
+          <span>BFS</span>
+          <span>DFS</span>
+          <span>A* Search</span>
         </div>
-        <a href="#digital-lab" class="project-link">
-          Explore Experiment ↗
-        </a>
+        <a href="#digital-lab" class="project-link">Explore Experiment ↗</a>
       </article>
 
       <article class="project-card">
-        <div class="project-number">02 · KNOWLEDGE & REASONING</div>
+        <div class="project-topline">
+          <span class="project-category">KNOWLEDGE REPRESENTATION</span>
+        </div>
         <h3>Rule-Based Reasoning System</h3>
-        <p>
-          An interactive inference engine that uses facts and
-          IF–THEN rules to derive conclusions from selected
-          observations, demonstrating the foundations of
-          knowledge-based AI.
-        </p>
+        <p>Demonstrates how IF-THEN rules can represent knowledge and produce logical conclusions.</p>
         <div class="tags">
-          <span class="tag">Inference Engine</span>
-          <span class="tag">Logic</span>
-          <span class="tag">Knowledge Representation</span>
+          <span>Inference Engine</span>
+          <span>IF-THEN Rules</span>
         </div>
-        <a href="#digital-lab" class="project-link">
-          Explore Experiment ↗
-        </a>
+        <a href="#digital-lab" class="project-link">Explore Experiment ↗</a>
       </article>
 
       <article class="project-card">
-        <div class="project-number">03 · PROBABILITY & UNCERTAINTY</div>
+        <div class="project-topline">
+          <span class="project-category">PROBABILITY & AI</span>
+        </div>
         <h3>Bayesian Probability Calculator</h3>
-        <p>
-          A practical probability tool that demonstrates Bayes'
-          theorem. Adjust prior probability, sensitivity and
-          false-positive rates to understand how evidence changes
-          the likelihood of an event.
-        </p>
+        <p>An interactive experiment demonstrating how evidence updates probability using Bayes' theorem.</p>
         <div class="tags">
-          <span class="tag">Bayes' Theorem</span>
-          <span class="tag">Probability</span>
-          <span class="tag">Data Analysis</span>
+          <span>Bayes' Theorem</span>
+          <span>Probability</span>
         </div>
-        <a href="#digital-lab" class="project-link">
-          Explore Experiment ↗
-        </a>
+        <a href="#digital-lab" class="project-link">Explore Experiment ↗</a>
       </article>
 
       <article class="project-card">
-        <div class="project-number">04 · INTELLIGENT DECISION-MAKING</div>
-        <h3>Minimax AI Game</h3>
-        <p>
-          A Tic-Tac-Toe game featuring an AI opponent powered by
-          the Minimax algorithm. It evaluates possible future
-          moves and chooses decisions while considering the
-          opponent's responses.
-        </p>
-        <div class="tags">
-          <span class="tag">Minimax</span>
-          <span class="tag">Game Theory</span>
-          <span class="tag">Decision Making</span>
+        <div class="project-topline">
+          <span class="project-category">GAME AI</span>
         </div>
-        <a href="#digital-lab" class="project-link">
-          Play Against AI ↗
-        </a>
+        <h3>Minimax AI Game</h3>
+        <p>A Tic-Tac-Toe experiment demonstrating strategic decision-making using the Minimax algorithm.</p>
+        <div class="tags">
+          <span>Minimax</span>
+          <span>Game AI</span>
+        </div>
+        <a href="#digital-lab" class="project-link">Explore Experiment ↗</a>
       </article>
 
     </div>
