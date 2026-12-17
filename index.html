@@ -2400,6 +2400,70 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
   }
 }
 
+/* FINAL HEADER ALIGNMENT FIX */
+
+header {
+  min-height: 76px;
+}
+
+header .nav {
+  height: 76px !important;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+
+header .logo {
+  font-size: 25px;
+  line-height: 1.2;
+}
+
+header .nav-actions {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+header .theme-btn,
+header .nav-cta {
+  height: 40px;
+  min-height: 40px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+header .theme-btn {
+  min-width: 42px;
+  padding: 0 12px;
+}
+
+header .nav-cta {
+  padding: 0 18px;
+}
+
+/* Mobile header */
+@media (max-width: 800px) {
+  header {
+    min-height: 70px;
+  }
+
+  header .nav {
+    height: 70px !important;
+    min-height: 70px;
+  }
+
+  header .logo {
+    font-size: 19px;
+  }
+}
+
 </style>
 </head>
 
