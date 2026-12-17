@@ -2308,9 +2308,10 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
 }
 
 .logo {
-  font-size: 23px;
+  font-size: 25px;
   flex-shrink: 0;
   white-space: nowrap;
+  line-height: 1;
 }
 
 .nav-links {
@@ -2332,8 +2333,28 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
 .nav-actions {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  gap: 10px;
+  gap: 12px;
+  height: 100%;
+}
+.theme-btn,
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+.theme-btn {
+  min-width: 42px;
+  padding: 0 12px;
+}
+
+.nav-cta {
+  padding: 0 18px;
 }
 
 /* Mobile and tablets */
@@ -2371,7 +2392,7 @@ footer{border-top:1px solid var(--border);padding:27px 0;color:var(--muted);font
 
 @media (max-width: 520px) {
   .logo {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .nav-actions {
